@@ -1,0 +1,99 @@
+{
+  "name": "filecart",
+  "version": "1.0.1",
+  "description": "FileCart — 一枚会呼吸的剪贴板中转站，支持多选、批量复制与跨应用原生拖出。",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "check": "node tools/check-es5.js",
+    "dist": "electron-builder --win",
+    "dist:portable": "electron-builder --win portable",
+    "dist:green": "electron-builder --win --dir --x64 --config.electronDist=node_modules/electron/dist",
+    "dist:ia32": "electron-builder --win --dir --ia32 --config.electronDist=.electron-dist/ia32",
+    "dist:x64": "electron-builder --win --dir --x64 --config.electronDist=.electron-dist/x64",
+    "dist:arm64": "electron-builder --win --dir --arm64 --config.electronDist=.electron-dist/arm64"
+  },
+  "keywords": [
+    "electron",
+    "clipboard",
+    "harmonyos",
+    "liquid-glass",
+    "es5"
+  ],
+  "author": "FileCart",
+  "license": "GPL-3.0-only",
+  "devDependencies": {
+    "electron": "37.10.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.filecart.transfer",
+    "productName": "FileCart",
+    "executableName": "FileCart",
+    "copyright": "Copyright © 2026 FileCart",
+    "electronVersion": "37.10.3",
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/mupdf/**/*"
+    ],
+    "compression": "normal",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "assets/**/*",
+      "src/**/*",
+      "!**/*.map",
+      "!**/*.md"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "shortcutName": "FileCart",
+      "artifactName": "FileCart-Setup-${version}.${ext}",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "FileCart-Portable-${version}.${ext}",
+      "requestExecutionLevel": "user"
+    }
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "mammoth": "^1.8.0",
+    "mupdf": "^1.28.6",
+    "unzipper": "^0.12.3"
+  }
+}

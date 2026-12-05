@@ -1,0 +1,16 @@
+{
+  "mode": true,
+  "count": 2,
+  "barVisible": true,
+  "infoRect": {
+    "x": 44.88500213623047,
+    "y": 622.1724853515625,
+    "w": 71.5356216430664,
+    "h": 22.655029296875
+  },
+  "infoDisplay": "flex",
+  "infoVisibility": "visible",
+  "infoOpacity": "1",
+  "infoColor": "rgba(48, 56, 74, 0.62)",
+  "infoHtml": "\n          <span class=\"selection-bar__mark\"><svg class=\"icon\"><use href=\"#i-check\"></use></svg></span>\n          <span>已选 <strong id=\"selected-count\">2</strong> 项</span>\n        "
+}

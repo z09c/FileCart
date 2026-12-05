@@ -1,0 +1,202 @@
+/* =========================================================
+   FileCart Design Tokens
+   HMOS 7 liquid glass / HMOS 6.1 motion curve
+   ========================================================= */
+
+:root {
+  color-scheme: light;
+
+  --font-sans: "HarmonyOS Sans SC", "HarmonyOS Sans", "MiSans", "PingFang SC",
+    "Microsoft YaHei UI", "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  --font-mono: "HarmonyOS Sans SC", "Cascadia Code", "JetBrains Mono",
+    "SFMono-Regular", Consolas, monospace;
+
+  --ease-hmos: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-hmos-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-base: 300ms;
+  --dur-slow: 520ms;
+
+  --accent-rgb: 10, 89, 247;
+  --accent-2-rgb: 68, 138, 255;
+  --accent: rgb(var(--accent-rgb));
+  --accent-2: rgb(var(--accent-2-rgb));
+  --accent-soft: rgba(var(--accent-rgb), 0.1);
+  --accent-mist: rgba(var(--accent-rgb), 0.18);
+  --accent-ink: #0a59f7;
+
+  --text-primary: rgba(22, 27, 40, 0.94);
+  --text-secondary: rgba(48, 56, 74, 0.62);
+  --text-tertiary: rgba(58, 66, 86, 0.43);
+  --text-inverse: rgba(255, 255, 255, 0.96);
+
+  --surface-panel: rgba(245, 248, 255, 0.61);
+  --surface-panel-deep: rgba(235, 241, 252, 0.46);
+  --surface-card: rgba(255, 255, 255, 0.46);
+  --surface-card-hover: rgba(255, 255, 255, 0.68);
+  --surface-soft: rgba(255, 255, 255, 0.35);
+  --surface-field: rgba(255, 255, 255, 0.44);
+  --surface-menu: rgba(250, 252, 255, 0.78);
+  --surface-tint: rgba(var(--accent-rgb), 0.07);
+  --panel-glint: rgba(255, 255, 255, 0.44);
+  --panel-sheen: rgba(255, 255, 255, 0.32);
+  --card-glint: rgba(255, 255, 255, 0.2);
+  --card-glint-hover: rgba(255, 255, 255, 0.32);
+  --settings-glint: rgba(255, 255, 255, 0.17);
+  --search-glint: rgba(255, 255, 255, 0.2);
+  --active-chip-glint: rgba(255, 255, 255, 0.32);
+  --surface-menu-glint: rgba(255, 255, 255, 0.23);
+  --rim-highlight: rgba(255, 255, 255, 0.72);
+
+  --stroke-glass: rgba(255, 255, 255, 0.72);
+  --stroke-soft: rgba(255, 255, 255, 0.5);
+  --stroke-inner: rgba(255, 255, 255, 0.9);
+  --stroke-hairline: rgba(43, 54, 86, 0.08);
+
+  --shadow-panel: 0 36px 90px rgba(31, 43, 80, 0.23), 0 8px 26px rgba(31, 43, 80, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.82) inset, 0 -1px 0 rgba(47, 65, 123, 0.06) inset;
+  --shadow-card: 0 8px 22px rgba(43, 56, 96, 0.08), 0 1px 0 rgba(255, 255, 255, 0.72) inset;
+  --shadow-card-hover: 0 16px 36px rgba(41, 55, 102, 0.15), 0 1px 0 rgba(255, 255, 255, 0.88) inset;
+  --shadow-float: 0 20px 50px rgba(29, 41, 75, 0.22), 0 1px 0 rgba(255, 255, 255, 0.74) inset;
+
+  --danger: #d9485a;
+  --danger-soft: rgba(217, 72, 90, 0.1);
+  --success: #2a9d78;
+
+  --ambient-a: rgba(120, 137, 255, 0.6);
+  --ambient-b: rgba(111, 221, 230, 0.46);
+  --ambient-c: rgba(255, 167, 201, 0.42);
+
+  --radius-panel: 32px;
+  --radius-card: 21px;
+  --radius-field: 15px;
+  --radius-pill: 999px;
+
+  --panel-pad-x: 24px;
+  --header-h: 72px;
+}
+
+:root[data-accent="ocean"] {
+  --accent-rgb: 24, 157, 154;
+  --accent-2-rgb: 62, 127, 255;
+  --accent-ink: #0c7777;
+  --ambient-a: rgba(94, 203, 205, 0.55);
+  --ambient-b: rgba(96, 143, 255, 0.42);
+  --ambient-c: rgba(177, 236, 222, 0.42);
+}
+
+:root[data-accent="ember"] {
+  --accent-rgb: 228, 120, 69;
+  --accent-2-rgb: 216, 78, 131;
+  --accent-ink: #b3542c;
+  --ambient-a: rgba(255, 158, 105, 0.58);
+  --ambient-b: rgba(255, 111, 155, 0.4);
+  --ambient-c: rgba(255, 216, 151, 0.48);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --text-primary: rgba(247, 249, 255, 0.95);
+  --text-secondary: rgba(225, 232, 246, 0.73);
+  --text-tertiary: rgba(210, 220, 240, 0.51);
+  --text-inverse: rgba(17, 21, 31, 0.94);
+
+  --surface-panel: rgba(21, 25, 37, 0.82);
+  --surface-panel-deep: rgba(12, 16, 25, 0.76);
+  --surface-card: rgba(255, 255, 255, 0.068);
+  --surface-card-hover: rgba(255, 255, 255, 0.11);
+  --surface-soft: rgba(255, 255, 255, 0.055);
+  --surface-field: rgba(255, 255, 255, 0.075);
+  --surface-menu: rgba(24, 29, 42, 0.92);
+  --surface-tint: rgba(var(--accent-rgb), 0.12);
+  --panel-glint: rgba(126, 149, 255, 0.08);
+  --panel-sheen: rgba(184, 201, 255, 0.08);
+  --card-glint: rgba(255, 255, 255, 0.065);
+  --card-glint-hover: rgba(255, 255, 255, 0.105);
+  --settings-glint: rgba(255, 255, 255, 0.055);
+  --search-glint: rgba(255, 255, 255, 0.06);
+  --active-chip-glint: rgba(255, 255, 255, 0.075);
+  --surface-menu-glint: rgba(255, 255, 255, 0.07);
+  --rim-highlight: rgba(255, 255, 255, 0.1);
+
+  --stroke-glass: rgba(255, 255, 255, 0.14);
+  --stroke-soft: rgba(255, 255, 255, 0.09);
+  --stroke-inner: rgba(255, 255, 255, 0.18);
+  --stroke-hairline: rgba(0, 0, 0, 0.24);
+
+  --shadow-panel: 0 40px 100px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.3),
+    0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 -1px 0 rgba(0, 0, 0, 0.22) inset;
+  --shadow-card: 0 8px 22px rgba(0, 0, 0, 0.18), 0 1px 0 rgba(255, 255, 255, 0.1) inset;
+  --shadow-card-hover: 0 18px 38px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(255, 255, 255, 0.16) inset;
+  --shadow-float: 0 24px 58px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.16) inset;
+
+  --accent: rgb(var(--accent-rgb));
+  --accent-soft: rgba(var(--accent-rgb), 0.18);
+  --accent-mist: rgba(var(--accent-rgb), 0.3);
+  --accent-ink: #b9c2ff;
+  --danger: #ff7d8c;
+  --danger-soft: rgba(255, 110, 127, 0.14);
+  --success: #5bd0a7;
+  --ambient-a: rgba(89, 108, 255, 0.38);
+  --ambient-b: rgba(40, 170, 182, 0.26);
+  --ambient-c: rgba(192, 81, 152, 0.25);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    color-scheme: dark;
+
+    --text-primary: rgba(247, 249, 255, 0.95);
+    --text-secondary: rgba(225, 232, 246, 0.73);
+    --text-tertiary: rgba(210, 220, 240, 0.51);
+    --text-inverse: rgba(17, 21, 31, 0.94);
+
+    --surface-panel: rgba(21, 25, 37, 0.82);
+    --surface-panel-deep: rgba(12, 16, 25, 0.76);
+    --surface-card: rgba(255, 255, 255, 0.068);
+    --surface-card-hover: rgba(255, 255, 255, 0.11);
+    --surface-soft: rgba(255, 255, 255, 0.055);
+    --surface-field: rgba(255, 255, 255, 0.075);
+    --surface-menu: rgba(24, 29, 42, 0.92);
+    --surface-tint: rgba(var(--accent-rgb), 0.12);
+    --panel-glint: rgba(126, 149, 255, 0.08);
+    --panel-sheen: rgba(184, 201, 255, 0.08);
+    --card-glint: rgba(255, 255, 255, 0.065);
+    --card-glint-hover: rgba(255, 255, 255, 0.105);
+    --settings-glint: rgba(255, 255, 255, 0.055);
+    --search-glint: rgba(255, 255, 255, 0.06);
+    --active-chip-glint: rgba(255, 255, 255, 0.075);
+    --surface-menu-glint: rgba(255, 255, 255, 0.07);
+    --rim-highlight: rgba(255, 255, 255, 0.1);
+
+    --stroke-glass: rgba(255, 255, 255, 0.14);
+    --stroke-soft: rgba(255, 255, 255, 0.09);
+    --stroke-inner: rgba(255, 255, 255, 0.18);
+    --stroke-hairline: rgba(0, 0, 0, 0.24);
+
+    --shadow-panel: 0 40px 100px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.3),
+      0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 -1px 0 rgba(0, 0, 0, 0.22) inset;
+    --shadow-card: 0 8px 22px rgba(0, 0, 0, 0.18), 0 1px 0 rgba(255, 255, 255, 0.1) inset;
+    --shadow-card-hover: 0 18px 38px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(255, 255, 255, 0.16) inset;
+    --shadow-float: 0 24px 58px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.16) inset;
+
+    --accent-soft: rgba(var(--accent-rgb), 0.18);
+    --accent-mist: rgba(var(--accent-rgb), 0.3);
+    --accent-ink: #b9c2ff;
+    --danger: #ff7d8c;
+    --danger-soft: rgba(255, 110, 127, 0.14);
+    --success: #5bd0a7;
+    --ambient-a: rgba(89, 108, 255, 0.38);
+    --ambient-b: rgba(40, 170, 182, 0.26);
+    --ambient-c: rgba(192, 81, 152, 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

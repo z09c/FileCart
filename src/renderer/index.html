@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="auto" data-accent="aurora">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' filecart-media: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FileCart · 中转站</title>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/compact.css">
+</head>
+<body data-mode="collapsed">
+
+  <div class="stage" id="stage">
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient__orb ambient__orb--a"></span>
+      <span class="ambient__orb ambient__orb--b"></span>
+      <span class="ambient__orb ambient__orb--c"></span>
+      <span class="ambient__grain"></span>
+    </div>
+
+    <button class="ball" id="ball" type="button" aria-label="展开 FileCart 中转站" aria-expanded="false">
+      <span class="ball__halo" aria-hidden="true"></span>
+      <span class="ball__body">
+        <span class="ball__sheen" aria-hidden="true"></span>
+        <span class="ball__mark" aria-hidden="true">
+          <i class="sym sym--layers"></i>
+        </span>
+        <span class="ball__pulse" aria-hidden="true"></span>
+      </span>
+      <span class="ball__badge" id="ball-badge" hidden>0</span>
+      <span class="ball__hint" aria-hidden="true">HUB</span>
+    </button>
+
+    <section class="panel" id="panel" aria-label="FileCart 中转站面板" aria-hidden="true">
+      <div class="panel__tint" aria-hidden="true"></div>
+      <div class="panel__sheen" id="panel-sheen" aria-hidden="true"></div>
+      <div class="panel__rim" aria-hidden="true"></div>
+
+      <header class="titlebar">
+        <div class="titlebar__drag">
+          <div class="brand" aria-label="FileCart">
+            <span class="brand__mark">
+              <i class="sym sym--layers"></i>
+            </span>
+            <span class="brand__type">
+              <strong>FileCart</strong>
+              <span class="brand__status">
+                <span class="live-dot" id="live-dot"></span>
+                <span id="listener-label">仅手动拖入</span>
+              </span>
+            </span>
+          </div>
+        </div>
+        <div class="titlebar__actions">
+          <button class="icon-btn" id="btn-settings" type="button" title="设置" aria-label="打开设置">
+            <i class="sym sym--settings"></i>
+          </button>
+          <button class="icon-btn" id="btn-collapse" type="button" title="收起 (Esc)" aria-label="收起为悬浮球">
+            <i class="sym sym--chevron-down"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="panel__main">
+        <section class="view" id="shelf-view" aria-label="中转站内容列表">
+          <div class="rail-top">
+            <div class="rail-top__copy">
+              <p class="eyebrow">TRANSFER STATION</p>
+              <p class="rail-count" id="draft-count">0 项中转内容</p>
+            </div>
+            <button class="rail-take station-cta js-native-drag" id="btn-take-all" type="button" draggable="true" data-batch-drag="true" data-drag-all="true" title="点击复制全部，按住可整体拖出" aria-label="取出全部中转内容，按住可拖出">
+              <i class="sym sym--arrow-right"></i>
+              <span>取出全部</span>
+            </button>
+          </div>
+
+          <div class="rail-toolbar">
+            <div class="search-shell">
+              <i class="sym sym--search search-shell__icon" aria-hidden="true"></i>
+              <input class="search-input" id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜索名称或类型…" aria-label="搜索中转站内容">
+              <button class="search-clear" id="search-clear" type="button" aria-label="清除搜索" hidden>
+                <i class="sym sym--x"></i>
+              </button>
+            </div>
+            <button class="rail-icon" id="btn-add-files" type="button" title="选择文件" aria-label="添加文件到中转站">
+              <i class="sym sym--file-plus"></i>
+            </button>
+            <button class="rail-icon" id="btn-new-note" type="button" title="快速便签" aria-label="新建快速便签">
+              <i class="sym sym--edit"></i>
+            </button>
+            <button class="rail-icon multi-toggle" id="btn-multiselect" type="button" title="多选" aria-label="多选" aria-pressed="false">
+              <i class="sym sym--check"></i>
+            </button>
+          </div>
+
+          <div class="filter-row" id="filter-row" role="tablist" aria-label="中转内容筛选">
+            <button class="filter-chip is-active" type="button" role="tab" aria-selected="true" data-filter="all">全部</button>
+            <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="text">文本</button>
+            <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="link">链接</button>
+            <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="image">图片</button>
+            <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="file">文件</button>
+            <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="pinned">置顶</button>
+          </div>
+
+          <div class="scroll-shell" id="scroll-shell">
+            <div class="card-grid" id="card-grid" role="list" aria-live="polite"></div>
+
+            <div class="empty-state" id="empty-state" hidden>
+              <div class="empty-drop" aria-hidden="true">
+                <span class="empty-drop__ring"></span>
+                <i class="sym sym--drop"></i>
+              </div>
+              <h2 id="empty-title">把文件拖进来</h2>
+              <p id="empty-desc">松手就收进中转站，卡片只显示名称和图标。</p>
+              <div class="empty-actions">
+                <button class="ghost-btn" id="btn-empty-files" type="button">
+                  <i class="sym sym--plus"></i>
+                  选择文件
+                </button>
+                <button class="ghost-btn ghost-btn--quiet" id="btn-empty-note" type="button">
+                  <i class="sym sym--edit"></i>
+                  写条便签
+                </button>
+              </div>
+            </div>
+
+            <div class="drop-dock" id="internal-drop-dock" hidden aria-hidden="true">
+              <div class="drop-dock__inner">
+                <div class="drop-target" data-drop-action="pin">
+                  <i class="sym sym--pin"></i>
+                  <span>置顶</span>
+                </div>
+                <div class="drop-target drop-target--danger" data-drop-action="delete">
+                  <i class="sym sym--trash"></i>
+                  <span>删除</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="shelf-foot">
+            <span class="foot-hint">
+              <i class="sym sym--external"></i>
+              拖入即收 · 拖出带走
+            </span>
+            <span class="foot-right">
+              <span id="sync-label">刚刚同步</span>
+              <span class="meta-dot" aria-hidden="true"></span>
+              <span id="foot-storage">本地暂存</span>
+            </span>
+          </footer>
+        </section>
+
+        <section class="view view--settings" id="settings-view" aria-label="设置" hidden>
+          <div class="settings-head">
+            <button class="icon-btn icon-btn--back" id="btn-settings-back" type="button" aria-label="返回中转站">
+              <i class="sym sym--arrow-left"></i>
+            </button>
+            <div>
+              <p class="eyebrow">PREFERENCES</p>
+              <h2>设置</h2>
+            </div>
+          </div>
+
+          <div class="settings-scroll" id="settings-scroll">
+            <section class="settings-group">
+              <div class="settings-group__head">
+                <p class="settings-group__title">接住</p>
+                <span class="settings-group__note">拖入优先</span>
+              </div>
+
+              <label class="settings-row" for="set-capture">
+                <span class="settings-row__icon"><i class="sym sym--hand"></i></span>
+                <span class="settings-row__copy">
+                  <strong>自动探测剪贴板</strong>
+                  <small>关闭时，只接收你主动拖入或选择的内容</small>
+                </span>
+                <span class="switch">
+                  <input type="checkbox" id="set-capture" data-setting="captureEnabled">
+                  <span class="switch__track"><span class="switch__thumb"></span></span>
+                </span>
+              </label>
+
+              <label class="settings-row" for="set-images">
+                <span class="settings-row__icon"><i class="sym sym--image"></i></span>
+                <span class="settings-row__copy">
+                  <strong>探测时接住图片</strong>
+                  <small>自动探测开启后，图片会生成缩略图</small>
+                </span>
+                <span class="switch">
+                  <input type="checkbox" id="set-images" data-setting="captureImages">
+                  <span class="switch__track"><span class="switch__thumb"></span></span>
+                </span>
+              </label>
+
+              <label class="settings-row" for="set-startup-clip">
+                <span class="settings-row__icon"><i class="sym sym--clock"></i></span>
+                <span class="settings-row__copy">
+                  <strong>启动时读取剪贴板</strong>
+                  <small>打开 FileCart 时也接住当前剪贴板</small>
+                </span>
+                <span class="switch">
+                  <input type="checkbox" id="set-startup-clip" data-setting="captureOnStartup">
+                  <span class="switch__track"><span class="switch__thumb"></span></span>
+                </span>
+              </label>
+
+              <p class="settings-hint">保持关闭，拖入才会收纳，窗口不会自己长东西。</p>
+            </section>
+
+            <section class="settings-group">
+              <div class="settings-group__head">
+                <p class="settings-group__title">外观</p>
+                <span class="settings-group__note">HM Symbol</span>
+              </div>
+
+              <div class="settings-row settings-row--stack">
+                <span class="settings-row__copy">
+                  <strong>明暗模式</strong>
+                  <small>跟随系统，或固定一种光感</small>
+                </span>
+                <div class="segmented" id="appearance-segmented" role="group" aria-label="明暗模式">
+                  <button type="button" data-appearance="auto">跟随系统</button>
+                  <button type="button" data-appearance="light">浅色</button>
+                  <button type="button" data-appearance="dark">深色</button>
+                </div>
+              </div>
+
+              <div class="settings-row settings-row--stack">
+                <span class="settings-row__copy">
+                  <strong>强调色</strong>
+                  <small>液态玻璃里的那一抹光</small>
+                </span>
+                <div class="accent-picker" id="accent-picker" role="group" aria-label="强调色">
+                  <button type="button" data-accent-value="aurora" aria-label="极光蓝"><span></span></button>
+                  <button type="button" data-accent-value="ocean" aria-label="海盐青"><span></span></button>
+                  <button type="button" data-accent-value="ember" aria-label="暖琥珀"><span></span></button>
+                </div>
+              </div>
+
+              <label class="settings-row" for="set-motion">
+                <span class="settings-row__icon"><i class="sym sym--spark"></i></span>
+                <span class="settings-row__copy">
+                  <strong>减少动态效果</strong>
+                  <small>关闭浮光、漂移和入场动效</small>
+                </span>
+                <span class="switch">
+                  <input type="checkbox" id="set-motion" data-setting="reduceMotion">
+                  <span class="switch__track"><span class="switch__thumb"></span></span>
+                </span>
+              </label>
+            </section>
+
+            <section class="settings-group">
+              <div class="settings-group__head">
+                <p class="settings-group__title">窗口</p>
+              </div>
+
+              <label class="settings-row" for="set-ontop">
+                <span class="settings-row__icon"><i class="sym sym--pin"></i></span>
+                <span class="settings-row__copy">
+                  <strong>始终置顶</strong>
+                  <small>悬浮在所有窗口之上</small>
+                </span>
+                <span class="switch">
+                  <input type="checkbox" id="set-ontop" data-setting="alwaysOnTop">
+                  <span class="switch__track"><span class="switch__thumb"></span></span>
+                </span>
+              </label>
+
+              <label class="settings-row" for="set-login">
+                <span class="settings-row__icon"><i class="sym sym--power"></i></span>
+                <span class="settings-row__copy">
+                  <strong>开机自动启动</strong>
+                  <small>登录系统后静候在屏幕角落</small>
+                </span>
+                <span class="switch">
+                  <input type="checkbox" id="set-login" data-setting="launchAtLogin">
+                  <span class="switch__track"><span class="switch__thumb"></span></span>
+                </span>
+              </label>
+            </section>
+
+            <section class="settings-group">
+              <div class="settings-group__head">
+                <p class="settings-group__title">存储</p>
+                <span class="settings-group__note" id="cache-summary">正在读取缓存…</span>
+              </div>
+
+              <div class="settings-row">
+                <span class="settings-row__icon"><i class="sym sym--database"></i></span>
+                <span class="settings-row__copy">
+                  <strong>保留上限</strong>
+                  <small>置顶内容不会被自动清理</small>
+                </span>
+                <span class="select-shell">
+                  <select id="set-max-drafts" data-setting="maxDrafts" aria-label="保留中转项上限">
+                    <option value="50">50 项</option>
+                    <option value="100">100 项</option>
+                    <option value="200">200 项</option>
+                    <option value="500">500 项</option>
+                    <option value="1000">1000 项</option>
+                  </select>
+                  <i class="sym sym--chevron-down" aria-hidden="true"></i>
+                </span>
+              </div>
+
+              <div class="settings-row">
+                <span class="settings-row__icon"><i class="sym sym--broom"></i></span>
+                <span class="settings-row__copy">
+                  <strong>清理预览缓存</strong>
+                  <small>未引用的图片缓存与文档预览会重新生成</small>
+                </span>
+                <button class="soft-btn" id="btn-clear-cache" type="button">清理</button>
+              </div>
+
+              <div class="settings-row">
+                <span class="settings-row__icon"><i class="sym sym--folder"></i></span>
+                <span class="settings-row__copy">
+                  <strong>本地数据目录</strong>
+                  <small>中转内容和设置都只在本机</small>
+                </span>
+                <button class="soft-btn" id="btn-open-data" type="button">打开</button>
+              </div>
+
+              <div class="settings-row settings-row--danger">
+                <span class="settings-row__icon"><i class="sym sym--trash"></i></span>
+                <span class="settings-row__copy">
+                  <strong>清空整个中转站</strong>
+                  <small>同时清理图片缓存，不可撤销</small>
+                </span>
+                <button class="soft-btn soft-btn--danger" id="btn-clear-all" type="button">清空</button>
+              </div>
+            </section>
+
+            <section class="settings-group settings-group--about">
+              <div class="about-mark">
+                <span class="brand__mark brand__mark--large">
+                  <i class="sym sym--layers"></i>
+                </span>
+                <div>
+                  <strong>FileCart 中转站</strong>
+                  <p>拖进来，再一次带走。</p>
+                </div>
+              </div>
+              <div class="about-meta">
+                <span id="app-version">Version 1.0.1</span>
+                <span class="meta-dot" aria-hidden="true"></span>
+                <span>ES5 · Sandboxed</span>
+              </div>
+              <div class="about-actions">
+                <button class="soft-btn" id="btn-reset-settings" type="button">恢复默认设置</button>
+                <button class="soft-btn" id="btn-quit" type="button">退出</button>
+              </div>
+              <p class="about-shortcut">全局快捷键 <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>V</kbd></p>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <div class="selection-bar" id="selection-bar" hidden>
+        <div class="selection-bar__info">
+          <span class="selection-bar__mark"><i class="sym sym--check"></i></span>
+          <span>已选 <strong id="selected-count">0</strong> 项</span>
+        </div>
+        <div class="selection-bar__actions">
+          <button class="soft-btn" id="btn-select-all" type="button">全选</button>
+          <button class="soft-btn js-native-drag" id="btn-batch-drag" type="button" draggable="true" data-batch-drag="true">
+            <i class="sym sym--external"></i>
+            拖出
+          </button>
+          <button class="soft-btn" id="btn-batch-delete" type="button">移除</button>
+          <button class="primary-btn" id="btn-batch-copy" type="button">
+            <i class="sym sym--copy"></i>
+            复制
+          </button>
+          <button class="icon-btn selection-bar__close" id="btn-exit-select" type="button" aria-label="退出多选">
+            <i class="sym sym--x"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="drag-overlay" id="file-drop-overlay" hidden aria-hidden="true">
+        <div class="drag-overlay__glass">
+          <span class="drag-overlay__orb"><i class="sym sym--drop"></i></span>
+          <h2>松手放进中转站</h2>
+          <p>文件、图片、文字都可以<br>只显示名称和图标，不展开内容</p>
+        </div>
+      </div>
+
+      <div class="preview-layer" id="preview-layer" hidden>
+        <div class="preview-sheet" id="preview-sheet" role="dialog" aria-modal="true" aria-label="中转内容预览"></div>
+      </div>
+
+      <div class="modal-layer" id="composer" hidden>
+        <div class="modal-backdrop" data-close-composer="true"></div>
+        <div class="composer-card" role="dialog" aria-modal="true" aria-labelledby="composer-title">
+          <div class="composer-head">
+            <div>
+              <p class="eyebrow">QUICK NOTE</p>
+              <h2 id="composer-title">暂存一条便签</h2>
+            </div>
+            <button class="icon-btn" id="btn-close-composer" type="button" aria-label="关闭">
+              <i class="sym sym--x"></i>
+            </button>
+          </div>
+          <textarea id="note-input" class="composer-input" rows="6" maxlength="200000" placeholder="临时想法、一段代码、一个地址……" aria-label="便签内容"></textarea>
+          <div class="composer-foot">
+            <span class="composer-count" id="note-count">0 字</span>
+            <div class="composer-actions">
+              <button class="soft-btn" id="btn-cancel-note" type="button">取消</button>
+              <button class="primary-btn" id="btn-save-note" type="button">
+                <i class="sym sym--plus"></i>
+                放进中转站
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-layer" id="confirm-layer" hidden>
+        <div class="modal-backdrop" data-close-confirm="true"></div>
+        <div class="confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+          <span class="confirm-card__mark" aria-hidden="true">
+            <i class="sym sym--trash"></i>
+          </span>
+          <h2 id="confirm-title">确认操作</h2>
+          <p id="confirm-message">此操作无法撤销。</p>
+          <div class="confirm-actions">
+            <button class="soft-btn" id="btn-confirm-cancel" type="button">取消</button>
+            <button class="primary-btn primary-btn--danger" id="btn-confirm-ok" type="button">确认</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="context-menu" id="context-menu" role="menu" hidden></div>
+      <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+      <div class="boot-error" id="boot-error" hidden>
+        <strong>启动遇到问题</strong>
+        <p id="boot-error-message"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="../shared/content-algorithm.js"></script>
+  <script src="./js/core/ui-utils.js"></script>
+  <script src="./js/data/data-layer.js"></script>
+  <script src="./js/preview/preview-layer.js"></script>
+  <script src="./js/algorithm/algorithm-layer.js"></script>
+  <script src="./js/ui/context-menu.js"></script>
+  <script src="./js/ui/settings-layer.js"></script>
+  <script src="./js/ui/ui-layer.js"></script>
+  <script src="./js/renderer.js"></script>
+</body>
+</html>
